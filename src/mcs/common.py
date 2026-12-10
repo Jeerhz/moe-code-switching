@@ -107,6 +107,27 @@ def record_topk(model: PreTrainedModel, spec: ModelSpec) -> Iterator[list[list[t
 
 
 @contextmanager
+def record_routing(model: PreTrainedModel, spec: ModelSpec) -> Iterator[list[list[tuple[torch.Tensor, torch.Tensor]]]]:
+    """Like `record_topk`, but keep (top-k indices, top-k routing weights) for every forward call."""
+    rs = routers(model, spec)
+    store: list[list[tuple[torch.Tensor, torch.Tensor]]] = [[] for _ in rs]
+    handles = []
+    for i, r in enumerate(rs):
+        if r is None:
+            continue
+
+        def hook(_m: torch.nn.Module, _inp: tuple, out: tuple, i: int = i) -> None:
+            store[i].append((out[2].detach().cpu(), out[1].detach().float().cpu()))
+
+        handles.append(r.register_forward_hook(hook))
+    try:
+        yield store
+    finally:
+        for h in handles:
+            h.remove()
+
+
+@contextmanager
 def router_bias(model: PreTrainedModel, spec: ModelSpec, bias: dict[int, torch.Tensor]) -> Iterator[None]:
     """Add a per-expert bias to the router logits of the given layers before top-k.
 
