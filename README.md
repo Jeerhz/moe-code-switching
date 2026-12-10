@@ -11,7 +11,7 @@ Research plan: [docs/plan.md](docs/plan.md). Literature review: [docs/literature
 
 In an MoE model, a router sends every token to a few experts. If some experts are specialised by
 language, then routing becomes a place where the output language is decided — and a place where
-it can go wrong. The pilot asks four questions:
+it can go wrong. The pilot asks four questions (plus a first LCB smoke test, section 5):
 
 1. Do experts specialise by language, and in which layers? (exp 1)
 2. At which layer does the model commit to the output language? (exp 2)
@@ -152,6 +152,36 @@ Separating these needs the matched pairs in [docs/plan.md](docs/plan.md), many m
 as greedy decoding, and the LCB metrics. The literature review notes the same direction at larger scale:
 Mixtral 8x7B has by far the lowest word-level pass rate on the Language Confusion Benchmark.
 
+### 5. Language Confusion Benchmark: first smoke test (MoE 1B vs dense 2B)
+
+**Smoke test only.** 50 LCB prompts per task and language (spread over the LCB sources), six languages
+(en, fr, de, es, ja, zh; no cross-lingual English), T = 0 and T = 0.7 (top-p 0.75), 100 new tokens,
+one seed, one model pair. It checks that the harness runs end to end; it is not a result. The same confounds as exp 4
+apply: the dense model has about 6 times more active parameters and more pretraining data.
+
+LCB metrics (in %, macro-averaged over sources then languages as in the LCB; WPR and LCPR over ja and zh only,
+the non-Latin-script languages where the LCB defines WPR):
+
+| task | T | MoE 1B LPR | dense 2B LPR | MoE 1B WPR (ja, zh) | dense 2B WPR (ja, zh) | MoE 1B LCPR (ja, zh) | dense 2B LCPR (ja, zh) |
+|---|---|---|---|---|---|---|---|
+| monolingual | 0 | 97.0 | 99.3 | 93.7 | 96.0 | 95.8 | 97.5 |
+| monolingual | 0.7 | 98.7 | 99.0 | 94.9 | 94.9 | 96.9 | 96.9 |
+| cross-lingual | 0 | 57.8 | 69.4 | 58.6 | 94.5 | 59.1 | 82.0 |
+| cross-lingual | 0.7 | 60.6 | 72.6 | 59.4 | 92.5 | 60.7 | 81.8 |
+
+- Monolingual prompts (asked in L, answer in L): both models nearly always stay in L.
+- Cross-lingual prompts (instruction in English, answer requested in L): both models often answer whole lines in
+  English (LPR 58–73%), and the MoE does so more. Paired over the same prompts, the share of responses with no line-level
+  error is 12 points lower for the MoE (T = 0: −11.6 [−18.1, −5.2]; T = 0.7: −12.4 [−18.9, −6.0]).
+- Word-level confusion (English words inside Japanese or Chinese lines, e.g. `mediumのアフィリエイト推薦システム…`)
+  is where the gap is largest: WPR 59% vs 93–95%. Responses with no line- or word-level error, ja and zh cross-lingual:
+  −30 [−41, −18] points at T = 0 and −27 [−38, −16] at T = 0.7.
+- Temperature 0.7 changes little at this sample size.
+- 90% of answers hit the 100-token limit (the LCB setting), so the metrics apply to the start of each answer.
+
+This matches the direction of exp 4 and of Mixtral in the LCB paper (word-level errors). Per-source and per-language numbers:
+`results/lcb/<model>/aggregate.csv`; every output and its score: `results/lcb/<model>/samples.jsonl`.
+
 ## Limitations
 
 - One small MoE family; 40–60 prompts per condition; greedy decoding; news text only.
@@ -178,3 +208,41 @@ uv run python -m mcs.exp4_moe_vs_dense --models granite-moe-1b,granite-dense-2b,
 ```
 
 Add `--model NAME` (exp 1–3) to run another MoE from `src/mcs/models.py`. Results go to `results/<model>/`.
+
+### Language Confusion Benchmark harness (`src/mcs/lcb/`)
+
+```bash
+uv run python -m mcs.lcb.data                                   # once: LCB test sets, word list, fastText lid.176 -> data/lcb/
+uv run python -m mcs.lcb.run --model granite-moe-1b --temps 0 0.7 --limit 50
+uv run python -m mcs.lcb.run --model granite-moe-1b --aggregate-only   # rescore samples.jsonl only
+```
+
+- Prompts: the official LCB test sets ([Cohere-Labs-Community/language-confusion](https://github.com/Cohere-Labs-Community/language-confusion),
+  pinned commit): monolingual (aya, dolly, okapi, native; 2,400 prompts, 15 languages) and cross-lingual
+  (okapi, sharegpt, complex_prompts; 4,186 prompts, 14 languages). `--tasks`, `--langs`, `--sources` filter;
+  `--limit N` keeps N prompts per (task, language), taken round-robin over sources.
+- Decoding grid: `--temps` (default 0 0.3 0.7 1.0; 0 = greedy), top-p 0.75 with no top-k, at most 100 new tokens
+  (the LCB setting), chat template applied, batched (`--batch-size`). Sampling is seeded per batch (`--seed`).
+- Metrics (`src/mcs/lcb/metrics.py`; definitions quoted in the docstring): LPR, WPR, LCPR and line-level accuracy,
+  with fastText lid.176 on lines of at least 5 tokens and the LCB English word list for non-Latin-script targets.
+  On the released Mixtral 8x7B outputs they reproduce the official `compute_metrics.py` exactly (LPR; WPR for
+  non-Latin languages: 73.7 monolingual, as in the paper). For Latin-script targets the released scorer reports no
+  WPR; we implement the paper's rule (letters outside the Latin script) and flag such rows `wpr_official=False`.
+  The `all-nonlatin` row averages over non-Latin-script languages only, like the paper's WPR tables.
+- Outputs: `results/lcb/<model>/samples.jsonl` (one record per prompt × decoding, with its score; reruns skip
+  what is done) and `results/lcb/<model>/aggregate.csv` (per source × language, plus averages).
+
+### MoE Language Explorer v0 (`app/explorer.py`)
+
+```bash
+uv run python app/explorer.py      # http://127.0.0.1:7860
+```
+
+Pick a model (Granite MoE 1B by default) and a target language, type a prompt, generate. The answer is coloured
+token by token (green: target language, red: English, orange: other), with the LCB line/word check underneath. The
+heatmap shows the routing weights (layers × experts) for one generated token (slider) or averaged over the answer.
+To intervene, list experts as `layers: experts` (e.g. `20-23: 4, 7; 12: 3`) or press *Fill with
+target-language-selective experts* (uses exp 1 results), choose mask or a router bias, and generate: the
+intervened answer appears next to the unmodified one, and intervened experts are boxed in red on the heatmap.
+The JSON trace of both runs can be exported. Token colouring is a heuristic (fastText line label, Unicode script,
+LCB English word list + single-word fastText for Latin-script targets).
