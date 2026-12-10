@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from mcs.common import LANGS, RESULTS, bootstrap_diff, generate, load_model, ntrex, save_json
+from mcs.common import LANGS, RESULTS, bootstrap_diff, generate, load_json, load_model, ntrex, out_dir, save_json
 from mcs.langscore import METRICS, OutputScore, score, summarise
 from mcs.models import MODELS
 from mcs.prompts import confusion_prompts, translation_prompts
@@ -36,8 +36,11 @@ def leak_metric(tgt: str) -> str:
     return "latin_share" if tgt in ("ja", "zh") else "english_word_share"
 
 
-def run_model(name: str) -> dict:
+def run_model(name: str, rerun: bool) -> dict:
     spec = MODELS[name]
+    if not rerun and (out_dir(spec) / "exp4_outputs.json").exists():
+        print(name, "using saved outputs")
+        return load_json(spec, "exp4_outputs.json")
     model, tok = load_model(spec)
     src = ntrex("en", N_PROMPTS, offset=OFFSET)
     out: dict = {"model": name, "spec": spec.model_dump(), "tasks": {}}
@@ -106,8 +109,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", default="granite-moe-1b,granite-dense-2b,granite-moe-3b")
     parser.add_argument("--dense", default="granite-dense-2b")
+    parser.add_argument("--rerun", action="store_true", help="regenerate even if saved outputs exist")
     args = parser.parse_args()
-    runs = {name: run_model(name) for name in args.models.split(",")}
+    runs = {name: run_model(name, args.rerun) for name in args.models.split(",")}
     comparison = compare(runs, args.dense)
     summary = {
         name: {

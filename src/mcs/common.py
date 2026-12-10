@@ -52,7 +52,7 @@ def model_arg(default: str = DEFAULT_MOE) -> ModelSpec:
 def load_model(spec: ModelSpec) -> tuple[PreTrainedModel, PreTrainedTokenizerBase]:
     dev = device()
     dtype = torch.bfloat16 if dev.type in ("mps", "cuda") else torch.float32
-    tok = AutoTokenizer.from_pretrained(spec.hf_id)
+    tok = AutoTokenizer.from_pretrained(spec.tokenizer_id or spec.hf_id)
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token

@@ -18,6 +18,7 @@ from pydantic import BaseModel
 class ModelSpec(BaseModel):
     name: str
     hf_id: str
+    tokenizer_id: str | None = None  # load the tokenizer from another repo (identical vocabulary)
     kind: Literal["moe", "dense"]
     family: str  # models in the same family share tokenizer and (mostly) training data
     total_params_b: float
@@ -50,6 +51,9 @@ MODELS: dict[str, ModelSpec] = {
         ModelSpec(
             name="granite-moe-3b",
             hf_id="ibm-granite/granite-3.0-3b-a800m-instruct",
+            # this repo ships only vocab.json/merges.txt, which transformers 5 fails to convert;
+            # the 1B repo has the same vocabulary and chat template in tokenizer.json
+            tokenizer_id="ibm-granite/granite-3.0-1b-a400m-instruct",
             kind="moe",
             family="granite-3.0",
             total_params_b=3.3,

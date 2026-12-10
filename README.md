@@ -5,6 +5,8 @@ prone to code-switching* (drifting into another language, usually English, while
 requested language). The numbers below come from one small model, small samples and greedy decoding,
 and run on a laptop in about 20 minutes. They are meant to decide what to scale up, not to support claims.
 
+Research plan: [docs/plan.md](docs/plan.md). Literature review: [docs/literature_review.md](docs/literature_review.md).
+
 ## Question
 
 In an MoE model, a router sends every token to a few experts. If some experts are specialised by
@@ -29,7 +31,9 @@ it can go wrong. The pilot asks four questions:
   languages, on the whole output and on each sentence-like segment; plus two word-level measures that
   catch code-switching sentence-level language ID misses: the share of Latin characters (Japanese/Chinese
   targets) and the share of "English-only" words, i.e. words seen in English NTREX text but never in the
-  French, German or Spanish text (Latin-script targets).
+  French, German or Spanish text (Latin-script targets). These are rough stand-ins for the line-level and
+  word-level pass rates (LPR / WPR) of the Language Confusion Benchmark (Marchisio et al., EMNLP 2024),
+  which the full study will use.
 - Statistics: paired bootstrap (2,000 resamples) over prompts; 95% intervals in brackets.
 - Models are swappable: every script takes `--model NAME`, with names and router details defined as
   `ModelSpec` objects in `src/mcs/models.py` (OLMoE and Qwen3-MoE entries are there for the GPU
@@ -55,8 +59,9 @@ Because the sentences are translations of each other, content is held fixed.
 
 ![selectivity heatmap](results/granite-moe-1b/exp1_selectivity_heatmap.png)
 
-This matches the picture from dense models of a fairly language-neutral middle and
-language-specific input and output layers; here the language-specific part is visible in *routing*.
+This is not new: Bandarkar et al. (ICLR 2026) report the same pattern (language-specific routing in early
+and late layers, shared in the middle) on larger MoE models. The pilot only confirms it holds in this small
+model and tells us which layers to look at.
 
 ### 2. The output language is decided in the last four layers
 
@@ -102,13 +107,50 @@ Adding a router bias to the same L-selective experts:
 - German, bias +4: 0.75 → 0.82 (+0.07 [−0.05, +0.18]), not significant.
 - Japanese, bias +4: segments in another language 0.25 → 0.12 (−0.13 [−0.27, −0.02]); random experts: 0.23.
 
-So removal has a large, specific effect, while boosting helps only a little and not reliably. One reading
-is that L-selective experts are *necessary* for writing in L but that confusion-type errors are decided
-upstream (attention to the English context), not by routing alone.
+So removal has a large, specific effect, while boosting helps only a little and not reliably. One possible
+reading, to be tested, is that L-selective experts are needed to write in L but that confusion-type errors
+are not decided by routing alone.
+
+The ablation result is a small-scale replication, not a new finding: Chen et al. 2026
+([arXiv:2601.14050](https://arxiv.org/abs/2601.14050)) already showed that masking late-layer
+language-exclusive experts in Qwen3-30B-A3B causes language mixing (MGSM language consistency 90.9 → 56.9).
+What the pilot adds is small: the same effect in a 1B model, with random-expert controls, and the observation
+that the mixing is word-level (target grammar, English content words). What neither shows is whether MoE models
+switch *more* than dense ones, or whether natural (unforced) switches go through these experts. That is
+what exp 4 starts to measure and what the full study targets.
 
 ### 4. MoE vs dense
 
-_Filled in below by `exp4_moe_vs_dense`._
+Same 60 English sources for every model and language (so comparisons are paired), two prompt types:
+translation (English → L) and the "explain in L" prompts that invite confusion. Three Granite-3.0
+instruct models with the same tokenizer and chat template: MoE 1B (0.4B active), dense 2B (2.5B), MoE 3B (0.8B active).
+
+![MoE vs dense](results/exp4_moe_vs_dense.png)
+
+Averaged over the five languages (French, German, Spanish, Japanese, Chinese):
+
+| model | translation: in target language | confusion: in target language | confusion: output contains another-language segment |
+|---|---|---|---|
+| MoE 1B (0.4B active) | 0.99 | 0.89 | **0.36** |
+| dense 2B (2.5B) | 1.00 | 0.95 | **0.06** |
+| MoE 3B (0.8B active) | 0.99 | 0.95 | **0.16** |
+
+- On plain translation all three models stay in the target language; differences are small
+  (the MoE models leak somewhat more Latin script into Chinese and Japanese).
+- On confusion prompts both MoE models produce more mixed outputs than the dense model. MoE 1B vs dense,
+  per language: +0.43 [+0.30, +0.57] for French and for German, +0.40 [+0.25, +0.55] for Spanish, +0.18 [+0.07, +0.30] for Japanese.
+  MoE 3B vs dense: significant only for Chinese (+0.30 [+0.17, +0.43]); other languages are within noise.
+- Typical errors are a correct answer followed by an English line ("Translation: ...", "This sentence translates
+  to ... in English"), whole answers in English, and English words inside the target sentence
+  (`...während des Launchings von Inrupt der Founder und Leiter...`).
+
+**This does not show that MoE causes code-switching.** The dense model has 3–6 times more *active* parameters
+than the MoE models, and was pretrained on more data (model cards: 10T + 2T tokens for the dense 2B base,
+8T + 2T for the 3B MoE base); post-training may differ too. The 3B MoE has more *total* parameters than the dense model and still
+switches more, which argues against total size as the explanation but is consistent with active size (H8 in the plan).
+Separating these needs the matched pairs in [docs/plan.md](docs/plan.md), many more prompts, sampling as well
+as greedy decoding, and the LCB metrics. The literature review notes the same direction at larger scale:
+Mixtral 8x7B has by far the lowest word-level pass rate on the Language Confusion Benchmark.
 
 ## Limitations
 
@@ -116,13 +158,13 @@ _Filled in below by `exp4_moe_vs_dense`._
 - Language-selective experts are chosen with data from the same distribution (different sentences).
 - The logit lens is a rough probe on a small model; a tuned lens would be more reliable.
 - Language ID on short or mixed outputs is noisy; the word-level measures are crude (English-only
-  word list from NTREX) and should be replaced by token-level language ID.
+  word list from NTREX) and are not the LCB metrics (LPR/WPR) used in the literature.
 - Exp 4 compares models that differ in more than their architecture (see there).
 
 ## Next steps (scale-up)
 
-- Same pipeline on OLMoE-1B-7B vs OLMo-2 and Qwen3-30B-A3B vs Qwen3-4B / 32B (GPU), using standard
-  language-confusion benchmarks in addition to NTREX.
+- Same pipeline on the model pairs in [docs/plan.md](docs/plan.md) (Qwen3-30B-A3B vs Qwen3-4B / 32B, and
+  others) on GPU, scored with the Language Confusion Benchmark (LPR/WPR) in addition to NTREX.
 - Relate code-switching to routing at the token level: does the router pick English-selective experts
   in layers 20–23 just before a switch?
 - Training-time question: how the share of mixed-language data and load-balancing losses shape these experts.

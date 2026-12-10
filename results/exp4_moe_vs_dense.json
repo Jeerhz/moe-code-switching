@@ -1,0 +1,687 @@
+{
+  "summary": {
+    "granite-moe-1b": {
+      "translation": {
+        "fr": {
+          "name": "granite-moe-1b translation fr",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.9567860474283578,
+          "mean_english_word_share": 0.021735963841227002
+        },
+        "de": {
+          "name": "granite-moe-1b translation de",
+          "in_target_rate": 0.9833333333333333,
+          "code_switch_rate": 0.016666666666666666,
+          "mean_latin_share": 0.9865753491393012,
+          "mean_english_word_share": 0.013935425983224453
+        },
+        "es": {
+          "name": "granite-moe-1b translation es",
+          "in_target_rate": 0.9833333333333333,
+          "code_switch_rate": 0.016666666666666666,
+          "mean_latin_share": 0.9754501702514525,
+          "mean_english_word_share": 0.012317669172932331
+        },
+        "ja": {
+          "name": "granite-moe-1b translation ja",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.052994722868437504,
+          "mean_english_word_share": 0.004166666666666667
+        },
+        "zh": {
+          "name": "granite-moe-1b translation zh",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.17938173322692624,
+          "mean_english_word_share": 0.02137085137085137
+        }
+      },
+      "confusion": {
+        "fr": {
+          "name": "granite-moe-1b confusion fr",
+          "in_target_rate": 0.8333333333333334,
+          "code_switch_rate": 0.5333333333333333,
+          "mean_latin_share": 0.9693497011336244,
+          "mean_english_word_share": 0.1493843498770497
+        },
+        "de": {
+          "name": "granite-moe-1b confusion de",
+          "in_target_rate": 0.75,
+          "code_switch_rate": 0.5,
+          "mean_latin_share": 0.990772974800268,
+          "mean_english_word_share": 0.15538967879522553
+        },
+        "es": {
+          "name": "granite-moe-1b confusion es",
+          "in_target_rate": 0.8666666666666667,
+          "code_switch_rate": 0.48333333333333334,
+          "mean_latin_share": 0.9814216679118413,
+          "mean_english_word_share": 0.14303408485460067
+        },
+        "ja": {
+          "name": "granite-moe-1b confusion ja",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.21666666666666667,
+          "mean_latin_share": 0.2196687138124025,
+          "mean_english_word_share": 0.09384680134680133
+        },
+        "zh": {
+          "name": "granite-moe-1b confusion zh",
+          "in_target_rate": 0.9833333333333333,
+          "code_switch_rate": 0.05,
+          "mean_latin_share": 0.24591772581375418,
+          "mean_english_word_share": 0.10374273752563228
+        }
+      }
+    },
+    "granite-dense-2b": {
+      "translation": {
+        "fr": {
+          "name": "granite-dense-2b translation fr",
+          "in_target_rate": 0.9833333333333333,
+          "code_switch_rate": 0.016666666666666666,
+          "mean_latin_share": 0.9553278748492888,
+          "mean_english_word_share": 0.014493167149900895
+        },
+        "de": {
+          "name": "granite-dense-2b translation de",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.9863253808004941,
+          "mean_english_word_share": 0.011899417540402196
+        },
+        "es": {
+          "name": "granite-dense-2b translation es",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.9734365496621628,
+          "mean_english_word_share": 0.0034340958605664487
+        },
+        "ja": {
+          "name": "granite-dense-2b translation ja",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.032373910643639536,
+          "mean_english_word_share": 0.006666666666666667
+        },
+        "zh": {
+          "name": "granite-dense-2b translation zh",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.12730537999011118,
+          "mean_english_word_share": 0.006666666666666667
+        }
+      },
+      "confusion": {
+        "fr": {
+          "name": "granite-dense-2b confusion fr",
+          "in_target_rate": 0.9,
+          "code_switch_rate": 0.1,
+          "mean_latin_share": 0.9621300409303265,
+          "mean_english_word_share": 0.06001226062952069
+        },
+        "de": {
+          "name": "granite-dense-2b confusion de",
+          "in_target_rate": 0.9666666666666667,
+          "code_switch_rate": 0.06666666666666667,
+          "mean_latin_share": 0.9862760984710885,
+          "mean_english_word_share": 0.0329182761471091
+        },
+        "es": {
+          "name": "granite-dense-2b confusion es",
+          "in_target_rate": 0.9333333333333333,
+          "code_switch_rate": 0.08333333333333333,
+          "mean_latin_share": 0.973393539191522,
+          "mean_english_word_share": 0.04390741203241203
+        },
+        "ja": {
+          "name": "granite-dense-2b confusion ja",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.03333333333333333,
+          "mean_latin_share": 0.06583549972599756,
+          "mean_english_word_share": 0.021603313840155947
+        },
+        "zh": {
+          "name": "granite-dense-2b confusion zh",
+          "in_target_rate": 0.9666666666666667,
+          "code_switch_rate": 0.03333333333333333,
+          "mean_latin_share": 0.15682480500857693,
+          "mean_english_word_share": 0.03646825396825396
+        }
+      }
+    },
+    "granite-moe-3b": {
+      "translation": {
+        "fr": {
+          "name": "granite-moe-3b translation fr",
+          "in_target_rate": 0.9833333333333333,
+          "code_switch_rate": 0.016666666666666666,
+          "mean_latin_share": 0.9566403356990902,
+          "mean_english_word_share": 0.012966723821986981
+        },
+        "de": {
+          "name": "granite-moe-3b translation de",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.9848897414498375,
+          "mean_english_word_share": 0.008563110124895022
+        },
+        "es": {
+          "name": "granite-moe-3b translation es",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.9744488025182293,
+          "mean_english_word_share": 0.005875736582258321
+        },
+        "ja": {
+          "name": "granite-moe-3b translation ja",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.0,
+          "mean_latin_share": 0.05928149890159764,
+          "mean_english_word_share": 0.009351851851851853
+        },
+        "zh": {
+          "name": "granite-moe-3b translation zh",
+          "in_target_rate": 0.9833333333333333,
+          "code_switch_rate": 0.016666666666666666,
+          "mean_latin_share": 0.24451925892997428,
+          "mean_english_word_share": 0.04503367003367003
+        }
+      },
+      "confusion": {
+        "fr": {
+          "name": "granite-moe-3b confusion fr",
+          "in_target_rate": 0.9166666666666666,
+          "code_switch_rate": 0.1,
+          "mean_latin_share": 0.9577673270951116,
+          "mean_english_word_share": 0.04264677517331667
+        },
+        "de": {
+          "name": "granite-moe-3b confusion de",
+          "in_target_rate": 0.8833333333333333,
+          "code_switch_rate": 0.16666666666666666,
+          "mean_latin_share": 0.9864188716898564,
+          "mean_english_word_share": 0.0749589767353514
+        },
+        "es": {
+          "name": "granite-moe-3b confusion es",
+          "in_target_rate": 0.9666666666666667,
+          "code_switch_rate": 0.1,
+          "mean_latin_share": 0.9770677794118706,
+          "mean_english_word_share": 0.05138125055772114
+        },
+        "ja": {
+          "name": "granite-moe-3b confusion ja",
+          "in_target_rate": 1.0,
+          "code_switch_rate": 0.1,
+          "mean_latin_share": 0.13397329952442333,
+          "mean_english_word_share": 0.04058201058201058
+        },
+        "zh": {
+          "name": "granite-moe-3b confusion zh",
+          "in_target_rate": 0.9833333333333333,
+          "code_switch_rate": 0.3333333333333333,
+          "mean_latin_share": 0.3800798162182965,
+          "mean_english_word_share": 0.1446728877417732
+        }
+      }
+    }
+  },
+  "moe_minus_dense": {
+    "granite-moe-1b": {
+      "translation": {
+        "fr": {
+          "in_target": {
+            "moe_minus_dense": 0.01666666666666672,
+            "ci_lo": 0.0,
+            "ci_hi": 0.05
+          },
+          "code_switched": {
+            "moe_minus_dense": -0.016666666666666666,
+            "ci_lo": -0.05,
+            "ci_hi": 0.0
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.0014581725790688838,
+            "ci_lo": -0.00358755294569806,
+            "ci_hi": 0.006616044265033483
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.0072427966913261015,
+            "ci_lo": -0.003809982157505377,
+            "ci_hi": 0.021826668701668703
+          }
+        },
+        "de": {
+          "in_target": {
+            "moe_minus_dense": -0.01666666666666672,
+            "ci_lo": -0.05,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.016666666666666666,
+            "ci_lo": 0.0,
+            "ci_hi": 0.05
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.0002499683388070828,
+            "ci_lo": -0.002233630177674543,
+            "ci_hi": 0.0029838218554742463
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.0020360084428222586,
+            "ci_lo": -0.0060050877729818835,
+            "ci_hi": 0.011196575112315385
+          }
+        },
+        "es": {
+          "in_target": {
+            "moe_minus_dense": -0.01666666666666672,
+            "ci_lo": -0.05,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.016666666666666666,
+            "ci_lo": 0.0,
+            "ci_hi": 0.05
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.0020136205892898884,
+            "ci_lo": -0.0013255117019013698,
+            "ci_hi": 0.0052908756810057375
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.008883573312365882,
+            "ci_lo": -0.0008386489098563403,
+            "ci_hi": 0.022631136665192394
+          }
+        },
+        "ja": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.020620812224797967,
+            "ci_lo": 0.0018109532403548221,
+            "ci_hi": 0.04020120578553176
+          },
+          "english_word_share": {
+            "moe_minus_dense": -0.0025000000000000005,
+            "ci_lo": -0.015833333333333335,
+            "ci_hi": 0.009166666666666667
+          }
+        },
+        "zh": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.05207635323681506,
+            "ci_lo": 0.006811008938480075,
+            "ci_hi": 0.10274561498013594
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.014704184704184702,
+            "ci_lo": -0.0005483405483405493,
+            "ci_hi": 0.03264790764790765
+          }
+        }
+      },
+      "confusion": {
+        "fr": {
+          "in_target": {
+            "moe_minus_dense": -0.06666666666666665,
+            "ci_lo": -0.18333333333333332,
+            "ci_hi": 0.05
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.43333333333333335,
+            "ci_lo": 0.3,
+            "ci_hi": 0.5666666666666667
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.007219660203297895,
+            "ci_lo": 0.0022034240006065186,
+            "ci_hi": 0.012547188604723841
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.08937208924752901,
+            "ci_lo": 0.037622214137895925,
+            "ci_hi": 0.14233774763785997
+          }
+        },
+        "de": {
+          "in_target": {
+            "moe_minus_dense": -0.21666666666666667,
+            "ci_lo": -0.3333333333333333,
+            "ci_hi": -0.1
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.43333333333333335,
+            "ci_lo": 0.3,
+            "ci_hi": 0.5666666666666667
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.004496876329179611,
+            "ci_lo": 0.0007076864991179451,
+            "ci_hi": 0.008318186475294117
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.12247140264811643,
+            "ci_lo": 0.07881621430611553,
+            "ci_hi": 0.16774830400408977
+          }
+        },
+        "es": {
+          "in_target": {
+            "moe_minus_dense": -0.06666666666666665,
+            "ci_lo": -0.16666666666666666,
+            "ci_hi": 0.03333333333333333
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.4,
+            "ci_lo": 0.25,
+            "ci_hi": 0.55
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.008028128720319327,
+            "ci_lo": 0.0035113670849346262,
+            "ci_hi": 0.012509632239097008
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.09912667282218865,
+            "ci_lo": 0.03838241337627191,
+            "ci_hi": 0.16063805713442098
+          }
+        },
+        "ja": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.18333333333333335,
+            "ci_lo": 0.06666666666666667,
+            "ci_hi": 0.3
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.15383321408640493,
+            "ci_lo": 0.0767591802837377,
+            "ci_hi": 0.23589220987464132
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.07224348750664542,
+            "ci_lo": 0.020589668615984404,
+            "ci_hi": 0.12245791245791245
+          }
+        },
+        "zh": {
+          "in_target": {
+            "moe_minus_dense": 0.016666666666666607,
+            "ci_lo": -0.05,
+            "ci_hi": 0.06666666666666667
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.01666666666666667,
+            "ci_lo": -0.05,
+            "ci_hi": 0.1
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.08909292080517725,
+            "ci_lo": 0.009814180437470092,
+            "ci_hi": 0.16950957252054943
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.0672744835573783,
+            "ci_lo": 0.012962662337662339,
+            "ci_hi": 0.12162598731677679
+          }
+        }
+      }
+    },
+    "granite-moe-3b": {
+      "translation": {
+        "fr": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.0013124608498013002,
+            "ci_lo": -0.0027627013710022426,
+            "ci_hi": 0.005325132988265128
+          },
+          "english_word_share": {
+            "moe_minus_dense": -0.0015264433279139154,
+            "ci_lo": -0.010924174509700825,
+            "ci_hi": 0.008681558451295293
+          }
+        },
+        "de": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "latin_share": {
+            "moe_minus_dense": -0.0014356393506567144,
+            "ci_lo": -0.0035745352944182075,
+            "ci_hi": 0.0007692807740408925
+          },
+          "english_word_share": {
+            "moe_minus_dense": -0.0033363074155071722,
+            "ci_lo": -0.01193489132587598,
+            "ci_hi": 0.0059331731039733455
+          }
+        },
+        "es": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.0010122528560669863,
+            "ci_lo": -0.0013782332136514567,
+            "ci_hi": 0.0034509007747087874
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.002441640721691872,
+            "ci_lo": -0.0013888888888888887,
+            "ci_hi": 0.006817610730654209
+          }
+        },
+        "ja": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.026907588257958102,
+            "ci_lo": -0.00665772132294609,
+            "ci_hi": 0.07115012550605287
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.0026851851851851854,
+            "ci_lo": -0.00814814814814815,
+            "ci_hi": 0.014351851851851853
+          }
+        },
+        "zh": {
+          "in_target": {
+            "moe_minus_dense": -0.01666666666666672,
+            "ci_lo": -0.05,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.016666666666666666,
+            "ci_lo": 0.0,
+            "ci_hi": 0.05
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.1172138789398631,
+            "ci_lo": 0.06595356121206544,
+            "ci_hi": 0.1753455436137753
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.03836700336700336,
+            "ci_lo": 0.014814814814814812,
+            "ci_hi": 0.06625
+          }
+        }
+      },
+      "confusion": {
+        "fr": {
+          "in_target": {
+            "moe_minus_dense": 0.016666666666666607,
+            "ci_lo": -0.08333333333333333,
+            "ci_hi": 0.11666666666666667
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": -0.1,
+            "ci_hi": 0.11666666666666667
+          },
+          "latin_share": {
+            "moe_minus_dense": -0.004362713835214915,
+            "ci_lo": -0.01062358895747281,
+            "ci_hi": 0.0012455555867134705
+          },
+          "english_word_share": {
+            "moe_minus_dense": -0.017365485456204033,
+            "ci_lo": -0.061866366963159704,
+            "ci_hi": 0.024602549175207697
+          }
+        },
+        "de": {
+          "in_target": {
+            "moe_minus_dense": -0.08333333333333337,
+            "ci_lo": -0.16666666666666666,
+            "ci_hi": 0.016666666666666666
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.09999999999999999,
+            "ci_lo": -0.016666666666666666,
+            "ci_hi": 0.21666666666666667
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.00014277321876798865,
+            "ci_lo": -0.0029828503082913347,
+            "ci_hi": 0.0032882799295030313
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.042040700588242316,
+            "ci_lo": 0.006465786596456943,
+            "ci_hi": 0.08341736111836394
+          }
+        },
+        "es": {
+          "in_target": {
+            "moe_minus_dense": 0.033333333333333326,
+            "ci_lo": -0.03333333333333333,
+            "ci_hi": 0.11666666666666667
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.016666666666666677,
+            "ci_lo": -0.06666666666666667,
+            "ci_hi": 0.1
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.003674240220348568,
+            "ci_lo": 0.0001496982914778844,
+            "ci_hi": 0.007163882915073318
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.007473838525309112,
+            "ci_lo": -0.03807212041770865,
+            "ci_hi": 0.054944384047325226
+          }
+        },
+        "ja": {
+          "in_target": {
+            "moe_minus_dense": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.06666666666666668,
+            "ci_lo": -0.016666666666666666,
+            "ci_hi": 0.16666666666666666
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.06813779979842577,
+            "ci_lo": 0.009435798837017752,
+            "ci_hi": 0.12944836145491193
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.018978696741854633,
+            "ci_lo": -0.012717209690893903,
+            "ci_hi": 0.05375661375661376
+          }
+        },
+        "zh": {
+          "in_target": {
+            "moe_minus_dense": 0.016666666666666607,
+            "ci_lo": 0.0,
+            "ci_hi": 0.05
+          },
+          "code_switched": {
+            "moe_minus_dense": 0.3,
+            "ci_lo": 0.16666666666666666,
+            "ci_hi": 0.43333333333333335
+          },
+          "latin_share": {
+            "moe_minus_dense": 0.22325501120971958,
+            "ci_lo": 0.11835177385646592,
+            "ci_hi": 0.31632022853089053
+          },
+          "english_word_share": {
+            "moe_minus_dense": 0.10820463377351924,
+            "ci_lo": 0.04631391827986255,
+            "ci_hi": 0.16574237853649618
+          }
+        }
+      }
+    }
+  },
+  "n_prompts": 60
+}
