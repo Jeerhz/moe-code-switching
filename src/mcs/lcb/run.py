@@ -7,9 +7,9 @@ with top-p 0.75 and no top-k (the LCB setting: "at most 100 tokens per prompt us
 with p = 0.75 and T = 0.3"). At most 100 new tokens, as in the LCB.
 
 Seeds: before each batch the RNG is seeded with `seed + crc32(id of the batch's first prompt)`
-(recorded per sample). Batches are formed in a fixed order (prompts sorted by length), so an
-uninterrupted run with the same batch size is reproducible; a resumed run forms different batches
-for the remaining prompts.
+(recorded per sample). Batches are formed in a fixed order (prompts sorted by length, capped by
+--batch-size and --max-batch-tokens), so an uninterrupted run with the same batch settings is
+reproducible; a resumed run forms different batches for the remaining prompts.
 
 Outputs, under results/lcb/<model>/:
   samples.jsonl  one record per (prompt, temperature, seed): prompt, completion, response score.
@@ -105,6 +105,22 @@ def generate_batch(
     return out
 
 
+def make_batches(
+    todo: list[LCBPrompt], lengths: dict[str, int], max_new: int, batch_size: int, max_batch_tokens: int
+) -> list[list[LCBPrompt]]:
+    """Consecutive batches of length-sorted prompts, at most `batch_size` prompts and at most
+    `max_batch_tokens` padded tokens (prompt + new tokens) each, so long prompts (some complex_prompts
+    exceed 2,000 tokens) do not exhaust memory on a laptop."""
+    batches: list[list[LCBPrompt]] = []
+    cur: list[LCBPrompt] = []
+    for p in todo:  # sorted by length, so the last prompt added is the longest
+        if cur and (len(cur) == batch_size or (len(cur) + 1) * (lengths[p.id] + max_new) > max_batch_tokens):
+            batches.append(cur)
+            cur = []
+        cur.append(p)
+    return batches + ([cur] if cur else [])
+
+
 def run_decoding(
     spec: ModelSpec,
     model: PreTrainedModel,
@@ -113,6 +129,7 @@ def run_decoding(
     dec: Decoding,
     path: Path,
     batch_size: int,
+    max_batch_tokens: int,
 ) -> None:
     done = {(s.id, s.decoding.key()) for s in read_samples(path)}
     todo = [p for p in prompts if (p.id, dec.key()) not in done]
@@ -122,10 +139,9 @@ def run_decoding(
     texts = {p.id: chat_prompt(tok, p.prompt) for p in todo}
     lengths = {pid: len(tok(t, add_special_tokens=False)["input_ids"]) for pid, t in texts.items()}
     todo.sort(key=lambda p: (lengths[p.id], p.id))
-    t0 = time.time()
+    t0, k = time.time(), 0
     with path.open("a", encoding="utf-8") as f:
-        for i in range(0, len(todo), batch_size):
-            batch = todo[i : i + batch_size]
+        for batch in make_batches(todo, lengths, dec.max_new_tokens, batch_size, max_batch_tokens):
             seed = dec.seed + zlib.crc32(batch[0].id.encode()) if dec.temperature > 0 else None
             gens = generate_batch(model, tok, [texts[p.id] for p in batch], dec, seed)
             for p, (completion, n, trunc) in zip(batch, gens):
@@ -136,7 +152,7 @@ def run_decoding(
                 )  # fmt: skip
                 f.write(s.model_dump_json() + "\n")
             f.flush()
-            k = i + len(batch)
+            k += len(batch)
             print(f"  {k}/{len(todo)}  {time.time() - t0:.0f}s", flush=True)
 
 
@@ -182,6 +198,7 @@ def main() -> None:
     ap.add_argument("--sources", nargs="+", default=None, help="e.g. okapi sharegpt (default: all)")
     ap.add_argument("--limit", type=int, default=None, help="max prompts per (task, language), spread over sources")
     ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--max-batch-tokens", type=int, default=8192, help="cap on batch size x (prompt + new tokens)")
     ap.add_argument("--aggregate-only", action="store_true", help="only rescore samples.jsonl and rewrite aggregate.csv")
     args = ap.parse_args()
 
@@ -193,7 +210,7 @@ def main() -> None:
         model, tok = load_model(spec)
         for t in args.temps:
             dec = Decoding(temperature=t, top_p=args.top_p, seed=args.seed, max_new_tokens=args.max_new_tokens)
-            run_decoding(spec, model, tok, prompts, dec, path, args.batch_size)
+            run_decoding(spec, model, tok, prompts, dec, path, args.batch_size, args.max_batch_tokens)
     csv_path = write_aggregate(spec, path)
     print("wrote", csv_path)
     print_summary(csv_path)
