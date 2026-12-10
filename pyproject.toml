@@ -5,12 +5,17 @@ description = "Language-selective experts and code-switching in a small mixture-
 requires-python = ">=3.12"
 dependencies = [
     "accelerate>=1.16.0",
+    "fasttext>=0.9.3",
+    "fugashi>=1.5.2",
+    "gradio>=6.33.0",
+    "jieba>=0.42.1",
     "langid>=1.1.6",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "pydantic>=2.14.4",
     "torch>=2.15.0",
     "transformers>=5.27.0",
+    "unidic-lite>=1.0.8",
 ]
 
 [build-system]
